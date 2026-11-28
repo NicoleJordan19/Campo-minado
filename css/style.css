@@ -1,0 +1,271 @@
+
+/* ========================================
+   CAMPO MINADO 95
+   Estilo visual clássico dos anos 90
+======================================== */
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #008080;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    padding: 20px;
+}
+
+/* CONTAINER PRINCIPAL */
+
+.game-container {
+    width: 100%;
+    max-width: 430px;
+}
+
+.game-header {
+    text-align: center;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.game-header h1 {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px #333;
+}
+
+.game-header p {
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+/* JANELA DO JOGO */
+
+.game-window {
+    background-color: #c0c0c0;
+    padding: 5px;
+
+    border-top: 3px solid #ffffff;
+    border-left: 3px solid #ffffff;
+    border-right: 3px solid #404040;
+    border-bottom: 3px solid #404040;
+
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* MENU SUPERIOR */
+
+.top-bar {
+    display: flex;
+    gap: 25px;
+    padding: 7px 10px;
+
+    font-size: 13px;
+    color: #111;
+}
+
+/* PAINEL */
+
+.game-panel {
+    padding: 10px;
+
+    border-top: 3px solid #808080;
+    border-left: 3px solid #808080;
+    border-right: 3px solid #ffffff;
+    border-bottom: 3px solid #ffffff;
+}
+
+/* PLACAR */
+
+.status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 12px;
+    padding: 8px;
+
+    border-top: 3px solid #808080;
+    border-left: 3px solid #808080;
+    border-right: 3px solid #ffffff;
+    border-bottom: 3px solid #ffffff;
+}
+
+/* CONTADORES */
+
+.counter {
+    min-width: 55px;
+    padding: 4px 5px;
+
+    background: #000;
+
+    color: red;
+
+    font-family: "Courier New", monospace;
+    font-size: 27px;
+    font-weight: bold;
+
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+/* BOTÃO DE REINICIAR */
+
+.restart-button {
+    width: 42px;
+    height: 42px;
+
+    background: #c0c0c0;
+
+    border-top: 3px solid #ffffff;
+    border-left: 3px solid #ffffff;
+    border-right: 3px solid #404040;
+    border-bottom: 3px solid #404040;
+
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.restart-button:active {
+    border-top: 3px solid #404040;
+    border-left: 3px solid #404040;
+    border-right: 3px solid #ffffff;
+    border-bottom: 3px solid #ffffff;
+}
+
+/* TABULEIRO */
+
+.board {
+    display: grid;
+
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    border-top: 3px solid #808080;
+    border-left: 3px solid #808080;
+    border-right: 3px solid #ffffff;
+    border-bottom: 3px solid #ffffff;
+
+    user-select: none;
+}
+
+/* CASAS */
+
+.cell {
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #c0c0c0;
+
+    border-top: 3px solid #ffffff;
+    border-left: 3px solid #ffffff;
+    border-right: 3px solid #808080;
+    border-bottom: 3px solid #808080;
+
+    font-weight: bold;
+    font-size: clamp(12px, 4vw, 21px);
+
+    cursor: pointer;
+}
+
+/* CASA REVELADA */
+
+.cell.revealed {
+    background: #c0c0c0;
+
+    border: 1px solid #808080;
+
+    cursor: default;
+}
+
+/* BANDEIRA */
+
+.cell.flagged {
+    color: red;
+}
+
+/* MINA */
+
+.cell.mine {
+    background: #ff5555;
+}
+
+/* NÚMEROS */
+
+.cell[data-number="1"] {
+    color: blue;
+}
+
+.cell[data-number="2"] {
+    color: green;
+}
+
+.cell[data-number="3"] {
+    color: red;
+}
+
+.cell[data-number="4"] {
+    color: darkblue;
+}
+
+.cell[data-number="5"] {
+    color: darkred;
+}
+
+.cell[data-number="6"] {
+    color: teal;
+}
+
+.cell[data-number="7"] {
+    color: black;
+}
+
+.cell[data-number="8"] {
+    color: gray;
+}
+
+/* RODAPÉ */
+
+.game-footer {
+    text-align: center;
+    color: white;
+
+    margin-top: 20px;
+
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 400px) {
+
+    .game-header h1 {
+        font-size: 22px;
+    }
+
+    .game-panel {
+        padding: 6px;
+    }
+
+    .cell {
+        border-width: 2px;
+    }
+
+}
