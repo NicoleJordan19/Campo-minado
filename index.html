@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Campo Minado clássico inspirado nos jogos dos anos 90.">
+
+    <title>Campo Minado 95</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/game.js" defer></script>
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <header class="game-header">
+            <h1>CAMPO MINADO 95</h1>
+            <p>O clássico jogo dos anos 90</p>
+        </header>
+
+        <section class="game-window">
+
+            <div class="top-bar">
+                <span>Jogo</span>
+                <span>Ajuda</span>
+            </div>
+
+            <div class="game-panel">
+
+                <div class="status-bar">
+
+                    <div class="counter" id="mine-counter">
+                        010
+                    </div>
+
+                    <button
+                        class="restart-button"
+                        id="restart-button"
+                        aria-label="Reiniciar jogo"
+                        title="Reiniciar jogo"
+                    >
+                        🙂
+                    </button>
+
+                    <div class="counter" id="timer">
+                        000
+                    </div>
+
+                </div>
+
+                <div
+                    class="board"
+                    id="game-board"
+                    role="grid"
+                    aria-label="Tabuleiro do Campo Minado"
+                ></div>
+
+            </div>
+
+        </section>
+
+        <footer class="game-footer">
+            <p>CAMPO MINADO 95 © 1995</p>
+            <p>Desenvolvido com HTML, CSS e JavaScript</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
