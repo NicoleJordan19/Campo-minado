@@ -8,11 +8,41 @@
 
 // CONFIGURAÇÕES
 
-const CONFIG = {
-    rows: 9,
-    cols: 9,
-    mines: 10
-};
+// CONFIGURAÇÕES DOS NÍVEIS
+
+const LEVELS = [
+    {
+        name: "Nível 1 — Super Mario Bros.",
+        rows: 9,
+        cols: 9,
+        mines: 10,
+        theme: "theme-mario"
+    },
+
+    {
+        name: "Nível 2 — Cinderela",
+        rows: 10,
+        cols: 10,
+        mines: 18,
+        theme: "theme-cinderella"
+    },
+
+    {
+        name: "Nível 3 — Five Nights at Freddy's",
+        rows: 12,
+        cols: 12,
+        mines: 30,
+        theme: "theme-fnaf"
+    }
+];
+
+// NÍVEL ATUAL
+
+let levelIndex = 0;
+
+function getConfig() {
+    return LEVELS[levelIndex];
+}
 
 // ELEMENTOS HTML
 
@@ -20,6 +50,7 @@ const boardElement = document.getElementById("game-board");
 const mineCounterElement = document.getElementById("mine-counter");
 const timerElement = document.getElementById("timer");
 const restartButton = document.getElementById("restart-button");
+const levelNameElement = document.getElementById("level-name");
 
 // ESTADO DO JOGO
 
@@ -56,7 +87,19 @@ function initGame() {
     gameStarted = false;
     gameOver = false;
 
-    restartButton.textContent = "🙂";
+    restartButton.textContent = "#";
+    // ATUALIZA TEMA E NÍVEL
+
+const currentLevel = getConfig();
+
+levelNameElement.textContent = currentLevel.name;
+
+document.body.className = currentLevel.theme;
+
+// ATUALIZA QUANTIDADE DE COLUNAS
+
+boardElement.style.gridTemplateColumns =
+    `repeat(${currentLevel.cols}, minmax(0, 1fr))`;
 
     updateCounter();
     updateTimer();
@@ -65,11 +108,11 @@ function initGame() {
 
     // CRIA TABULEIRO VAZIO
 
-    for (let row = 0; row < CONFIG.rows; row++) {
+    for (let row = 0; row < getConfig().rows; row++) {
 
         const currentRow = [];
 
-        for (let col = 0; col < CONFIG.cols; col++) {
+        for (let col = 0; col < getConfig().cols; col++) {
 
             currentRow.push({
                 mine: false,
@@ -94,9 +137,9 @@ function generateMines(safeRow, safeCol) {
 
     const availablePositions = [];
 
-    for (let row = 0; row < CONFIG.rows; row++) {
+    for (let row = 0; row < getConfig().rows; row++) {
 
-        for (let col = 0; col < CONFIG.cols; col++) {
+        for (let col = 0; col < getConfig().cols; col++) {
 
             // PROTEGE O PRIMEIRO CLIQUE
             // E SEUS OITO VIZINHOS.
@@ -131,7 +174,7 @@ function generateMines(safeRow, safeCol) {
 
     // POSICIONA AS MINAS
 
-    for (let i = 0; i < CONFIG.mines; i++) {
+    for (let i = 0; i < getConfig().mines; i++) {
 
         const position = availablePositions[i];
 
@@ -147,9 +190,9 @@ function generateMines(safeRow, safeCol) {
 
 function calculateNumbers() {
 
-    for (let row = 0; row < CONFIG.rows; row++) {
+    for (let row = 0; row < getConfig().rows; row++) {
 
-        for (let col = 0; col < CONFIG.cols; col++) {
+        for (let col = 0; col < getConfig().cols; col++) {
 
             const cell = board[row][col];
 
@@ -184,9 +227,9 @@ function isInsideBoard(row, col) {
 
     return (
         row >= 0 &&
-        row < CONFIG.rows &&
+        row < getConfig().rows &&
         col >= 0 &&
-        col < CONFIG.cols
+        col < 	getConfig().cols
     );
 }
 
@@ -198,9 +241,9 @@ function renderBoard() {
 
     const fragment = document.createDocumentFragment();
 
-    for (let row = 0; row < CONFIG.rows; row++) {
+    for (let row = 0; row < getConfig().rows; row++) {
 
-        for (let col = 0; col < CONFIG.cols; col++) {
+        for (let col = 0; col < 	getConfig().cols; col++) {
 
             const button = document.createElement("button");
 
@@ -384,7 +427,7 @@ function toggleFlag(row, col) {
 
     if (cell.revealed) return;
 
-    if (!cell.flagged && flags >= CONFIG.mines) return;
+    if (!cell.flagged && flags >= 	getConfig().mines) return;
 
     cell.flagged = !cell.flagged;
 
@@ -398,10 +441,15 @@ function toggleFlag(row, col) {
    VITÓRIA
 ======================================== */
 
+/* ========================================
+   VITÓRIA E PROGRESSÃO DE NÍVEIS
+======================================== */
+
 function checkVictory() {
 
     const totalSafeCells =
-        CONFIG.rows * CONFIG.cols - CONFIG.mines;
+        getConfig().rows * getConfig().cols -
+        getConfig().mines;
 
     if (revealedCells === totalSafeCells) {
 
@@ -413,9 +461,9 @@ function checkVictory() {
 
         // MARCA AUTOMATICAMENTE AS MINAS
 
-        for (let row = 0; row < CONFIG.rows; row++) {
+        for (let row = 0; row < getConfig().rows; row++) {
 
-            for (let col = 0; col < CONFIG.cols; col++) {
+            for (let col = 0; col < getConfig().cols; col++) {
 
                 if (board[row][col].mine) {
                     board[row][col].flagged = true;
@@ -424,7 +472,40 @@ function checkVictory() {
             }
         }
 
-        flags = CONFIG.mines;
+        flags = getConfig().mines;
+
+        updateCounter();
+        updateBoard();
+
+        setTimeout(() => {
+
+            if (levelIndex < LEVELS.length - 1) {
+
+                alert(
+                    `Parabéns! Você venceu ${getConfig().name}! ` +
+                    "Prepare-se para o próximo nível!"
+                );
+
+                // AVANÇA PARA A PRÓXIMA FASE
+
+                levelIndex++;
+
+                initGame();
+
+            } else {
+
+                alert(
+                    "🏆 PARABÉNS! VOCÊ COMPLETOU OS TRÊS NÍVEIS!"
+                );
+
+            }
+
+        }, 100);
+    }
+}
+        
+
+        flags = 	getConfig().mines;
 
         updateCounter();
         updateBoard();
@@ -432,8 +513,7 @@ function checkVictory() {
         setTimeout(() => {
             alert("🏆 Parabéns! Você venceu!");
         }, 100);
-    }
-}
+    
 
 /* ========================================
    DERROTA
@@ -449,9 +529,9 @@ function loseGame() {
 
     // MOSTRA TODAS AS MINAS
 
-    for (let row = 0; row < CONFIG.rows; row++) {
+    for (let row = 0; row < getConfig().rows; row++) {
 
-        for (let col = 0; col < CONFIG.cols; col++) {
+        for (let col = 0; col < 	getConfig().cols; col++) {
 
             if (board[row][col].mine) {
                 board[row][col].revealed = true;
@@ -475,7 +555,7 @@ function updateCounter() {
 
     const remaining = Math.max(
         0,
-        CONFIG.mines - flags
+        getConfig().mines - flags
     );
 
     mineCounterElement.textContent = String(
